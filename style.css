@@ -1,0 +1,29 @@
+/* BozorRo‘yxat — qo‘shimcha sodda stillar */
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Belgilash katakchasi (checkbox) rangini yashil qilish */
+input[type="checkbox"] {
+  accent-color: #059669;
+}
+
+/* Sotib olingan mahsulot qatori ko‘rinishi */
+.product-row {
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.product-row:hover {
+  background-color: #f8fafc;
+}
+
+.product-row.is-bought {
+  background-color: #f8fafc;
+  opacity: 0.65;
+}
+
+.product-row.is-bought .product-title {
+  text-decoration: line-through;
+  color: #64748b;
+}

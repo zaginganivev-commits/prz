@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BozorRo‘yxat — Xaridlar rejasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <main class="max-w-2xl mx-auto px-4 py-8 space-y-6">
+
+    <!-- 1-BLOK: Yuqori qism — Sarlavha va Umumiy xarajat -->
+    <header class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">BozorRo‘yxat</h1>
+        <p class="text-sm text-slate-500 mt-1">
+          Kerakli mahsulotlar va xarajatlarni oldindan hisoblang
+        </p>
+      </div>
+
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-5 py-3 text-left sm:text-right">
+        <span class="block text-xs font-medium uppercase tracking-wide text-emerald-700">
+          Umumiy xarajat
+        </span>
+        <strong id="total-cost" class="text-2xl font-bold text-emerald-700">
+          0 so‘m
+        </strong>
+      </div>
+    </header>
+
+    <!-- 2-BLOK: O‘rta qism — Yangi mahsulot qo‘shish formasi -->
+    <section aria-labelledby="form-title" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+      <h2 id="form-title" class="text-base font-semibold text-slate-800 mb-4">
+        Yangi mahsulot qo‘shish
+      </h2>
+
+      <form id="product-form" novalidate class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-5">
+          <label for="product-name" class="block text-sm font-medium text-slate-700 mb-1">
+            Mahsulot nomi
+          </label>
+          <input
+            id="product-name"
+            name="productName"
+            type="text"
+            placeholder="Masalan: Kartoshka"
+            required
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+          />
+        </div>
+
+        <div class="sm:col-span-3">
+          <label for="product-qty" class="block text-sm font-medium text-slate-700 mb-1">
+            Miqdor
+          </label>
+          <input
+            id="product-qty"
+            name="productQty"
+            type="number"
+            min="0.1"
+            step="any"
+            value="1"
+            required
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+          />
+        </div>
+
+        <div class="sm:col-span-4">
+          <label for="product-price" class="block text-sm font-medium text-slate-700 mb-1">
+            Bir dona narxi
+          </label>
+          <input
+            id="product-price"
+            name="productPrice"
+            type="number"
+            min="0"
+            step="any"
+            placeholder="12000"
+            required
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+          />
+        </div>
+
+        <p id="form-error" role="alert" class="sm:col-span-12 text-sm text-rose-600 hidden"></p>
+
+        <div class="sm:col-span-12 pt-1">
+          <button
+            type="submit"
+            class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            Ro‘yxatga qo‘shish
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3-BLOK: Pastki qism — Mahsulotlar ro‘yxati -->
+    <section aria-labelledby="list-title" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="list-title" class="text-base font-semibold text-slate-800">
+          Xaridlar ro‘yxati
+        </h2>
+        <span id="item-count" class="text-xs text-slate-500">0 ta mahsulot</span>
+      </div>
+
+      <p id="empty-state" class="text-sm text-slate-500 text-center py-6 hidden">
+        Ro‘yxat hozircha bo‘sh. Yuqoridagi formadan mahsulot qo‘shing.
+      </p>
+
+      <ul id="shopping-list" class="space-y-3"></ul>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
